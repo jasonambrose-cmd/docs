@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2024 vs 2025 Calendar Comparison</title>
+<style>
+  :root {
+    --c2024: #6366f1;
+    --c2024-light: #a5b4fc;
+    --c2024-bg: #eef2ff;
+    --c2025: #16a34a;
+    --c2025-light: #86efac;
+    --c2025-bg: #f0fdf4;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    --weekend: #fef2f2;
+    --weekend-text: #dc2626;
+    --holiday: #fbbf24;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+    --shadow-md: 0 4px 6px rgba(0,0,0,.06), 0 2px 4px rgba(0,0,0,.04);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-800);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page-header {
+    background: linear-gradient(135deg, #312e81 0%, #065f46 100%);
+    color: white;
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+  }
+  .page-header h1 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: .5rem;
+  }
+  .page-header p {
+    font-size: 1.1rem;
+    opacity: .85;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .year-pills {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.2rem;
+  }
+  .year-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .35rem 1rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: .95rem;
+  }
+  .year-pill.y2024 { background: var(--c2024); color: #fff; }
+  .year-pill.y2025 { background: var(--c2025); color: #fff; }
+  .year-pill .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(255,255,255,.5);
+  }
+
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* ── Stats Row ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .stat-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 1.2rem 1.4rem;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .stat-card .label {
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--gray-500);
+    margin-bottom: .6rem;
+    font-weight: 600;
+  }
+  .stat-values {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    align-items: baseline;
+  }
+  .stat-val {
+    font-size: 1.6rem;
+    font-weight: 800;
+  }
+  .stat-val.y2024 { color: var(--c2024); }
+  .stat-val.y2025 { color: var(--c2025); }
+  .stat-val small {
+    font-size: .65rem;
+    font-weight: 600;
+    opacity: .7;
+    display: block;
+  }
+  .stat-vs {
+    color: var(--gray-400);
+    font-size: .75rem;
+    font-weight: 600;
+  }
+
+  /* ── Section ── */
+  .section {
+    margin-bottom: 2.5rem;
+  }
+  .section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .section-title .icon { font-size: 1.4rem; }
+
+  /* ── Calendar Grids ── */
+  .calendars-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  @media (max-width: 900px) {
+    .calendars-grid { grid-template-columns: 1fr; }
+  }
+  .year-col h2 {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    padding: .4rem;
+    border-radius: 8px;
+  }
+  .year-col.y2024 h2 { color: var(--c2024); background: var(--c2024-bg); }
+  .year-col.y2025 h2 { color: var(--c2025); background: var(--c2025-bg); }
+
+  .months-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .8rem;
+  }
+  @media (max-width: 640px) {
+    .months-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .month-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: .6rem .5rem .4rem;
+    box-shadow: var(--shadow);
+    font-size: .68rem;
+  }
+  .month-card .month-name {
+    text-align: center;
+    font-weight: 700;
+    font-size: .8rem;
+    margin-bottom: .3rem;
+    color: var(--gray-700);
+  }
+  .month-card .dow-row,
+  .month-card .day-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+  }
+  .month-card .dow-row {
+    color: var(--gray-400);
+    font-weight: 600;
+    font-size: .6rem;
+    margin-bottom: 2px;
+  }
+  .month-card .day-cell {
+    padding: 2px 0;
+    border-radius: 4px;
+    line-height: 1.6;
+    position: relative;
+  }
+  .month-card .day-cell.weekend { color: var(--weekend-text); }
+  .month-card .day-cell.today {
+    font-weight: 800;
+  }
+  .y2024 .month-card .day-cell.today { background: var(--c2024-bg); color: var(--c2024); }
+  .y2025 .month-card .day-cell.today { background: var(--c2025-bg); color: var(--c2025); }
+  .month-card .day-cell.holiday {
+    background: #fef9c3;
+    font-weight: 700;
+  }
+  .month-card .day-cell.holiday::after {
+    content: '';
+    position: absolute;
+    bottom: 1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--holiday);
+  }
+
+  /* ── Day-of-week distribution bars ── */
+  .dow-chart {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .dow-bar-group {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: .6rem;
+  }
+  .dow-label {
+    width: 36px;
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--gray-600);
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .dow-bars {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .dow-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+  }
+  .dow-bar {
+    height: 16px;
+    border-radius: 4px;
+    transition: width .6s ease;
+    min-width: 2px;
+  }
+  .dow-bar.y2024 { background: var(--c2024-light); }
+  .dow-bar.y2025 { background: var(--c2025-light); }
+  .dow-bar-val {
+    font-size: .7rem;
+    font-weight: 600;
+    color: var(--gray-500);
+    min-width: 20px;
+  }
+
+  /* ── Holiday Table ── */
+  .holiday-table-wrap {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .holiday-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .85rem;
+  }
+  .holiday-table thead {
+    background: var(--gray-100);
+  }
+  .holiday-table th {
+    padding: .7rem 1rem;
+    text-align: left;
+    font-weight: 700;
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--gray-600);
+  }
+  .holiday-table td {
+    padding: .6rem 1rem;
+    border-top: 1px solid var(--gray-100);
+  }
+  .holiday-table tr:hover td { background: var(--gray-50); }
+  .day-badge {
+    display: inline-block;
+    padding: .15rem .55rem;
+    border-radius: 999px;
+    font-size: .72rem;
+    font-weight: 700;
+  }
+  .day-badge.y2024 { background: var(--c2024-bg); color: var(--c2024); }
+  .day-badge.y2025 { background: var(--c2025-bg); color: var(--c2025); }
+  .shift-badge {
+    display: inline-block;
+    padding: .15rem .55rem;
+    border-radius: 999px;
+    font-size: .72rem;
+    font-weight: 600;
+    background: var(--gray-100);
+    color: var(--gray-600);
+  }
+
+  /* ── Month-by-month workday comparison ── */
+  .workday-chart {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .workday-row {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: .5rem;
+  }
+  .workday-month-label {
+    width: 36px;
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--gray-600);
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .workday-bar-area {
+    flex: 1;
+    position: relative;
+    height: 28px;
+  }
+  .workday-bar {
+    position: absolute;
+    height: 12px;
+    border-radius: 4px;
+    transition: width .6s ease;
+  }
+  .workday-bar.y2024 { top: 0; background: var(--c2024-light); }
+  .workday-bar.y2025 { top: 15px; background: var(--c2025-light); }
+  .workday-val {
+    font-size: .65rem;
+    font-weight: 700;
+    position: absolute;
+    right: -28px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+  }
+  .workday-bar.y2024 .workday-val { color: var(--c2024); }
+  .workday-bar.y2025 .workday-val { color: var(--c2025); }
+
+  /* ── Leap Year Callout ── */
+  .callout {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 1.2rem 1.5rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--c2024);
+    margin-bottom: 1rem;
+  }
+  .callout .callout-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .callout .callout-body h3 {
+    font-size: .95rem;
+    font-weight: 700;
+    margin-bottom: .2rem;
+  }
+  .callout .callout-body p {
+    font-size: .85rem;
+    color: var(--gray-600);
+  }
+
+  /* ── Quarter Summary ── */
+  .quarter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  @media (max-width: 700px) {
+    .quarter-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .quarter-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .quarter-card h4 {
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--gray-600);
+    margin-bottom: .6rem;
+  }
+  .quarter-pair {
+    display: flex;
+    justify-content: center;
+    gap: .8rem;
+  }
+  .quarter-num {
+    font-size: 1.3rem;
+    font-weight: 800;
+  }
+  .quarter-num small {
+    font-size: .6rem;
+    display: block;
+    font-weight: 600;
+    opacity: .7;
+  }
+  .quarter-num.y2024 { color: var(--c2024); }
+  .quarter-num.y2025 { color: var(--c2025); }
+
+  .legend {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--gray-600);
+  }
+  .legend-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+  }
+
+  /* ── First/Last Day Visual ── */
+  .first-last-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 600px) {
+    .first-last-grid { grid-template-columns: 1fr; }
+  }
+  .fl-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 1.2rem 1.5rem;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .fl-card h4 {
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--gray-600);
+    margin-bottom: .5rem;
+  }
+  .fl-day {
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+  .fl-day.y2024 { color: var(--c2024); }
+  .fl-day.y2025 { color: var(--c2025); }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: .78rem;
+    color: var(--gray-400);
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>2024 vs 2025</h1>
+  <p>A side-by-side visual comparison of how the two calendar years stack up — day shifts, holidays, workdays, and more.</p>
+  <div class="year-pills">
+    <span class="year-pill y2024"><span class="dot"></span> 2024</span>
+    <span class="year-pill y2025"><span class="dot"></span> 2025</span>
+  </div>
+</header>
+
+<div class="container" id="app"></div>
+
+<footer>Built with plain HTML, CSS &amp; JS — no frameworks needed.</footer>
+
+<script>
+(function () {
+  // ─── Helpers ───
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const DAYS_SHORT = ['S','M','T','W','T','F','S'];
+
+  function daysInMonth(y, m) { return new Date(y, m + 1, 0).getDate(); }
+  function firstDow(y, m) { return new Date(y, m, 1).getDay(); }
+  function isLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+  function dayName(y, m, d) { return DAYS[new Date(y, m, d).getDay()]; }
+
+  // US Federal Holidays (observed dates)
+  function getHolidays(y) {
+    const h = [];
+    // New Year's Day
+    h.push({ name: "New Year's Day", m: 0, d: 1 });
+    // MLK Day — 3rd Monday of Jan
+    h.push({ name: 'MLK Day', m: 0, d: nthWeekday(y, 0, 1, 3) });
+    // Presidents' Day — 3rd Monday of Feb
+    h.push({ name: "Presidents' Day", m: 1, d: nthWeekday(y, 1, 1, 3) });
+    // Memorial Day — last Monday of May
+    h.push({ name: 'Memorial Day', m: 4, d: lastWeekday(y, 4, 1) });
+    // Independence Day
+    h.push({ name: 'Independence Day', m: 6, d: 4 });
+    // Labor Day — 1st Monday of Sep
+    h.push({ name: 'Labor Day', m: 8, d: nthWeekday(y, 8, 1, 1) });
+    // Columbus Day — 2nd Monday of Oct
+    h.push({ name: 'Columbus Day', m: 9, d: nthWeekday(y, 9, 1, 2) });
+    // Veterans Day
+    h.push({ name: 'Veterans Day', m: 10, d: 11 });
+    // Thanksgiving — 4th Thursday of Nov
+    h.push({ name: 'Thanksgiving', m: 10, d: nthWeekday(y, 10, 4, 4) });
+    // Christmas Day
+    h.push({ name: 'Christmas Day', m: 11, d: 25 });
+    return h;
+  }
+
+  function nthWeekday(y, m, dow, n) {
+    let count = 0;
+    for (let d = 1; d <= daysInMonth(y, m); d++) {
+      if (new Date(y, m, d).getDay() === dow) {
+        count++;
+        if (count === n) return d;
+      }
+    }
+  }
+  function lastWeekday(y, m, dow) {
+    for (let d = daysInMonth(y, m); d >= 1; d--) {
+      if (new Date(y, m, d).getDay() === dow) return d;
+    }
+  }
+
+  // ─── Compute Stats ───
+  function yearStats(y) {
+    const totalDays = isLeap(y) ? 366 : 365;
+    let weekdays = 0, weekends = 0;
+    const dowCount = [0,0,0,0,0,0,0];
+    const monthWorkdays = [];
+    for (let m = 0; m < 12; m++) {
+      let mwd = 0;
+      for (let d = 1; d <= daysInMonth(y, m); d++) {
+        const dow = new Date(y, m, d).getDay();
+        dowCount[dow]++;
+        if (dow === 0 || dow === 6) weekends++;
+        else { weekdays++; mwd++; }
+      }
+      monthWorkdays.push(mwd);
+    }
+    return { totalDays, weekdays, weekends, dowCount, monthWorkdays, leap: isLeap(y) };
+  }
+
+  const s2024 = yearStats(2024);
+  const s2025 = yearStats(2025);
+  const h2024 = getHolidays(2024);
+  const h2025 = getHolidays(2025);
+
+  // ─── Render ───
+  const app = document.getElementById('app');
+
+  // -- Key Stats --
+  app.innerHTML += `
+    <div class="stats-row">
+      ${statCard('Total Days', s2024.totalDays, s2025.totalDays)}
+      ${statCard('Weekdays (M-F)', s2024.weekdays, s2025.weekdays)}
+      ${statCard('Weekend Days', s2024.weekends, s2025.weekends)}
+      ${statCard('Leap Year?', s2024.leap ? 'Yes' : 'No', s2025.leap ? 'Yes' : 'No')}
+      ${statCard('Starts On', dayName(2024,0,1), dayName(2025,0,1))}
+      ${statCard('Ends On', dayName(2024,11,31), dayName(2025,11,31))}
+    </div>`;
+
+  function statCard(label, v24, v25) {
+    return `<div class="stat-card">
+      <div class="label">${label}</div>
+      <div class="stat-values">
+        <span class="stat-val y2024">${v24}<small>2024</small></span>
+        <span class="stat-vs">vs</span>
+        <span class="stat-val y2025">${v25}<small>2025</small></span>
+      </div>
+    </div>`;
+  }
+
+  // -- Leap Year Callout --
+  app.innerHTML += `
+    <div class="section">
+      <div class="callout">
+        <span class="callout-icon">📅</span>
+        <div class="callout-body">
+          <h3>2024 is a Leap Year</h3>
+          <p>2024 has <strong>366 days</strong> including February 29th. 2025 is a common year with <strong>365 days</strong>.
+          This means February 2024 has 29 days while February 2025 has only 28. Starting March 1st, every date in 2025
+          falls exactly <strong>one day of the week later</strong> than the same date in 2024 (instead of the usual one-day
+          shift from a common year).</p>
+        </div>
+      </div>
+    </div>`;
+
+  // -- First & Last Days --
+  app.innerHTML += `
+    <div class="section">
+      <div class="section-title"><span class="icon">🗓</span> First &amp; Last Days</div>
+      <div class="first-last-grid">
+        <div class="fl-card">
+          <h4>January 1</h4>
+          <span class="fl-day y2024">${dayName(2024,0,1)}</span> &nbsp;→&nbsp; <span class="fl-day y2025">${dayName(2025,0,1)}</span>
+        </div>
+        <div class="fl-card">
+          <h4>December 31</h4>
+          <span class="fl-day y2024">${dayName(2024,11,31)}</span> &nbsp;→&nbsp; <span class="fl-day y2025">${dayName(2025,11,31)}</span>
+        </div>
+      </div>
+    </div>`;
+
+  // -- Day-of-Week Distribution --
+  app.innerHTML += `
+    <div class="section">
+      <div class="section-title"><span class="icon">📊</span> Day-of-Week Distribution</div>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--c2024-light)"></span> 2024</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--c2025-light)"></span> 2025</span>
+      </div>
+      <div class="dow-chart">${buildDowChart()}</div>
+    </div>`;
+
+  function buildDowChart() {
+    const max = Math.max(...s2024.dowCount, ...s2025.dowCount);
+    return DAYS.map((d, i) => {
+      const w24 = (s2024.dowCount[i] / max * 100).toFixed(1);
+      const w25 = (s2025.dowCount[i] / max * 100).toFixed(1);
+      return `<div class="dow-bar-group">
+        <span class="dow-label">${d}</span>
+        <div class="dow-bars">
+          <div class="dow-bar-wrap">
+            <div class="dow-bar y2024" style="width:${w24}%"></div>
+            <span class="dow-bar-val">${s2024.dowCount[i]}</span>
+          </div>
+          <div class="dow-bar-wrap">
+            <div class="dow-bar y2025" style="width:${w25}%"></div>
+            <span class="dow-bar-val">${s2025.dowCount[i]}</span>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // -- Monthly Workdays Comparison --
+  app.innerHTML += `
+    <div class="section">
+      <div class="section-title"><span class="icon">💼</span> Workdays per Month</div>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--c2024-light)"></span> 2024</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--c2025-light)"></span> 2025</span>
+      </div>
+      <div class="workday-chart">${buildWorkdayChart()}</div>
+    </div>`;
+
+  function buildWorkdayChart() {
+    const max = Math.max(...s2024.monthWorkdays, ...s2025.monthWorkdays);
+    return MONTHS.map((m, i) => {
+      const w24 = (s2024.monthWorkdays[i] / max * 100).toFixed(1);
+      const w25 = (s2025.monthWorkdays[i] / max * 100).toFixed(1);
+      return `<div class="workday-row">
+        <span class="workday-month-label">${m}</span>
+        <div class="workday-bar-area">
+          <div class="workday-bar y2024" style="width:calc(${w24}% - 30px)"><span class="workday-val">${s2024.monthWorkdays[i]}</span></div>
+          <div class="workday-bar y2025" style="width:calc(${w25}% - 30px)"><span class="workday-val">${s2025.monthWorkdays[i]}</span></div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // -- Quarterly Summary --
+  app.innerHTML += `
+    <div class="section">
+      <div class="section-title"><span class="icon">📈</span> Workdays by Quarter</div>
+      <div class="quarter-grid">${buildQuarters()}</div>
+    </div>`;
+
+  function buildQuarters() {
+    const qLabels = ['Q1 (Jan-Mar)','Q2 (Apr-Jun)','Q3 (Jul-Sep)','Q4 (Oct-Dec)'];
+    return [0,1,2,3].map(q => {
+      const start = q * 3;
+      const wd24 = s2024.monthWorkdays.slice(start, start+3).reduce((a,b) => a+b, 0);
+      const wd25 = s2025.monthWorkdays.slice(start, start+3).reduce((a,b) => a+b, 0);
+      return `<div class="quarter-card">
+        <h4>${qLabels[q]}</h4>
+        <div class="quarter-pair">
+          <span class="quarter-num y2024">${wd24}<small>2024</small></span>
+          <span class="quarter-num y2025">${wd25}<small>2025</small></span>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // -- Holiday Comparison Table --
+  app.innerHTML += `
+    <div class="section">
+      <div class="section-title"><span class="icon">🎉</span> US Federal Holiday Comparison</div>
+      <div class="holiday-table-wrap">
+        <table class="holiday-table">
+          <thead><tr>
+            <th>Holiday</th>
+            <th>2024</th>
+            <th>2025</th>
+            <th>Day Shift</th>
+          </tr></thead>
+          <tbody>${buildHolidayRows()}</tbody>
+        </table>
+      </div>
+    </div>`;
+
+  function buildHolidayRows() {
+    return h2024.map((h, i) => {
+      const h25 = h2025[i];
+      const d24 = new Date(2024, h.m, h.d);
+      const d25 = new Date(2025, h25.m, h25.d);
+      const fmt = dt => `${MONTHS[dt.getMonth()]} ${dt.getDate()}`;
+      const dn24 = DAYS[d24.getDay()];
+      const dn25 = DAYS[d25.getDay()];
+      const shift = dn24 === dn25 ? 'Same day' : `${dn24} → ${dn25}`;
+      return `<tr>
+        <td><strong>${h.name}</strong></td>
+        <td>${fmt(d24)} <span class="day-badge y2024">${dn24}</span></td>
+        <td>${fmt(d25)} <span class="day-badge y2025">${dn25}</span></td>
+        <td><span class="shift-badge">${shift}</span></td>
+      </tr>`;
+    }).join('');
+  }
+
+  // -- Full Calendar Grids --
+  app.innerHTML += `
+    <div class="section">
+      <div class="section-title"><span class="icon">📆</span> Full Calendar Grids</div>
+      <div class="calendars-grid">
+        <div class="year-col y2024">
+          <h2>2024</h2>
+          <div class="months-grid">${buildYearGrid(2024)}</div>
+        </div>
+        <div class="year-col y2025">
+          <h2>2025</h2>
+          <div class="months-grid">${buildYearGrid(2025)}</div>
+        </div>
+      </div>
+    </div>`;
+
+  function buildYearGrid(y) {
+    const holidays = getHolidays(y);
+    const hSet = new Set(holidays.map(h => `${h.m}-${h.d}`));
+    return Array.from({length:12}, (_, m) => {
+      const dim = daysInMonth(y, m);
+      const start = firstDow(y, m);
+      const dowHeader = DAYS_SHORT.map(d => `<span>${d}</span>`).join('');
+      let cells = '';
+      // leading blanks
+      for (let i = 0; i < start; i++) cells += '<span class="day-cell"></span>';
+      for (let d = 1; d <= dim; d++) {
+        const dow = (start + d - 1) % 7;
+        const isWe = dow === 0 || dow === 6;
+        const isH = hSet.has(`${m}-${d}`);
+        let cls = 'day-cell';
+        if (isWe) cls += ' weekend';
+        if (isH) cls += ' holiday';
+        cells += `<span class="${cls}">${d}</span>`;
+      }
+      return `<div class="month-card">
+        <div class="month-name">${MONTHS[m]}</div>
+        <div class="dow-row">${dowHeader}</div>
+        <div class="day-row">${cells}</div>
+      </div>`;
+    }).join('');
+  }
+
+})();
+</script>
+</body>
+</html>
