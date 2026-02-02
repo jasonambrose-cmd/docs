@@ -1,0 +1,566 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4011, 37.7857]
+      },
+      "properties": {
+        "name": "San Francisco Museum of Modern Art (SFMOMA)",
+        "address": "151 Third St, San Francisco, CA 94103",
+        "category": "Art",
+        "website": "https://www.sfmoma.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4686, 37.7716]
+      },
+      "properties": {
+        "name": "de Young Museum",
+        "address": "50 Hagiwara Tea Garden Dr, San Francisco, CA 94118",
+        "category": "Art",
+        "website": "https://www.famsf.org/deyoung"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.5010, 37.7845]
+      },
+      "properties": {
+        "name": "Legion of Honor",
+        "address": "100 34th Avenue, San Francisco, CA 94121",
+        "category": "Art",
+        "website": "https://www.famsf.org/legion-of-honor"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4163, 37.7802]
+      },
+      "properties": {
+        "name": "Asian Art Museum",
+        "address": "200 Larkin St, San Francisco, CA 94102",
+        "category": "Art",
+        "website": "https://www.asianart.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4014, 37.7865]
+      },
+      "properties": {
+        "name": "Museum of the African Diaspora (MoAD)",
+        "address": "685 Mission St, San Francisco, CA 94105",
+        "category": "Art",
+        "website": "https://www.moadsf.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4026, 37.7858]
+      },
+      "properties": {
+        "name": "Yerba Buena Center for the Arts (YBCA)",
+        "address": "701 Mission St, San Francisco, CA 94103",
+        "category": "Art",
+        "website": "https://www.ybca.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4170, 37.8065]
+      },
+      "properties": {
+        "name": "Cartoon Art Museum",
+        "address": "781 Beach St, San Francisco, CA 94109",
+        "category": "Art",
+        "website": "https://www.cartoonart.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4315, 37.8063]
+      },
+      "properties": {
+        "name": "Museo Italo Americano",
+        "address": "Fort Mason Center, Bldg C, San Francisco, CA 94123",
+        "category": "Art",
+        "website": "https://www.sfmuseo.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4661, 37.7699]
+      },
+      "properties": {
+        "name": "California Academy of Sciences",
+        "address": "55 Music Concourse Dr, San Francisco, CA 94118",
+        "category": "Science",
+        "website": "https://www.calacademy.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.3977, 37.8017]
+      },
+      "properties": {
+        "name": "Exploratorium",
+        "address": "Pier 15, The Embarcadero, San Francisco, CA 94111",
+        "category": "Science",
+        "website": "https://www.exploratorium.edu"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4384, 37.7644]
+      },
+      "properties": {
+        "name": "Randall Museum",
+        "address": "199 Museum Way, San Francisco, CA 94114",
+        "category": "Science",
+        "website": "https://www.randallmuseum.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4098, 37.8087]
+      },
+      "properties": {
+        "name": "Aquarium of the Bay",
+        "address": "Pier 39, The Embarcadero, San Francisco, CA 94133",
+        "category": "Science",
+        "website": "https://www.aquariumofthebay.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4008, 37.7866]
+      },
+      "properties": {
+        "name": "California Historical Society",
+        "address": "678 Mission St, San Francisco, CA 94105",
+        "category": "History",
+        "website": "https://www.californiahistoricalsociety.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4591, 37.8015]
+      },
+      "properties": {
+        "name": "Walt Disney Family Museum",
+        "address": "104 Montgomery St, The Presidio, San Francisco, CA 94129",
+        "category": "History",
+        "website": "https://www.waltdisney.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4117, 37.7946]
+      },
+      "properties": {
+        "name": "Cable Car Museum",
+        "address": "1201 Mason St, San Francisco, CA 94108",
+        "category": "History",
+        "website": "https://www.cablecarmuseum.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4078, 37.7941]
+      },
+      "properties": {
+        "name": "Chinese Historical Society of America Museum",
+        "address": "965 Clay St, San Francisco, CA 94108",
+        "category": "History",
+        "website": "https://www.chsa.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4354, 37.7609]
+      },
+      "properties": {
+        "name": "GLBT Historical Society Museum",
+        "address": "4127 18th St, San Francisco, CA 94114",
+        "category": "History",
+        "website": "https://www.glbthistory.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4582, 37.7998]
+      },
+      "properties": {
+        "name": "Society of California Pioneers",
+        "address": "101 Montgomery St, Ste 150, The Presidio, San Francisco, CA 94129",
+        "category": "History",
+        "website": "https://www.californiapioneers.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4294, 37.7789]
+      },
+      "properties": {
+        "name": "San Francisco African American Historical and Cultural Society",
+        "address": "762 Fulton St, 2nd Fl, San Francisco, CA 94102",
+        "category": "History",
+        "website": "https://www.sfaahcs.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4156, 37.7835]
+      },
+      "properties": {
+        "name": "Tenderloin Museum",
+        "address": "398 Eddy St, San Francisco, CA 94102",
+        "category": "History",
+        "website": "https://www.tenderloinmuseum.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4359, 37.7862]
+      },
+      "properties": {
+        "name": "Museum of Russian Culture",
+        "address": "2450 Sutter St, San Francisco, CA 94115",
+        "category": "History",
+        "website": "https://www.museumofrussianculturesf.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4770, 37.8106]
+      },
+      "properties": {
+        "name": "Fort Point National Historic Site",
+        "address": "Bldg 999, Marine Dr, San Francisco, CA 94129",
+        "category": "History",
+        "website": "https://www.nps.gov/fopo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4270, 37.7642]
+      },
+      "properties": {
+        "name": "Mission San Francisco de Asis (Mission Dolores)",
+        "address": "3321 Sixteenth St, San Francisco, CA 94114",
+        "category": "History",
+        "website": "https://www.missiondolores.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4239, 37.7907]
+      },
+      "properties": {
+        "name": "Haas-Lilienthal House",
+        "address": "2007 Franklin St, San Francisco, CA 94109",
+        "category": "History",
+        "website": "https://www.haas-lilienthalhouse.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4287, 37.7946]
+      },
+      "properties": {
+        "name": "Octagon House",
+        "address": "2645 Gough St, San Francisco, CA 94123",
+        "category": "History",
+        "website": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4128, 37.7913]
+      },
+      "properties": {
+        "name": "Henry Wilson Coil Masonic Library and Museum",
+        "address": "1111 California St, San Francisco, CA 94108",
+        "category": "History",
+        "website": "https://www.freemason.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.3880, 37.7564]
+      },
+      "properties": {
+        "name": "Museum of Craft and Design",
+        "address": "2569 Third St, San Francisco, CA 94107",
+        "category": "Design",
+        "website": "https://www.sfmcd.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4025, 37.7836]
+      },
+      "properties": {
+        "name": "Children's Creativity Museum",
+        "address": "221 Fourth St, San Francisco, CA 94103",
+        "category": "Children",
+        "website": "https://www.creativity.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4599, 37.7726]
+      },
+      "properties": {
+        "name": "Conservatory of Flowers",
+        "address": "100 John F Kennedy Dr, San Francisco, CA 94118",
+        "category": "Nature",
+        "website": "https://www.conservatoryofflowers.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4704, 37.7676]
+      },
+      "properties": {
+        "name": "San Francisco Botanical Garden",
+        "address": "1199 9th Ave, San Francisco, CA 94122",
+        "category": "Nature",
+        "website": "https://www.sfbg.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4186, 37.8102]
+      },
+      "properties": {
+        "name": "USS Pampanito (SS-383)",
+        "address": "Pier 45, Fisherman's Wharf, San Francisco, CA 94133",
+        "category": "Maritime",
+        "website": "https://www.maritime.org/uss-pampanito"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4192, 37.8108]
+      },
+      "properties": {
+        "name": "SS Jeremiah O'Brien",
+        "address": "Pier 45, Fisherman's Wharf, San Francisco, CA 94133",
+        "category": "Maritime",
+        "website": "https://www.ssjeremiahobrien.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4224, 37.8069]
+      },
+      "properties": {
+        "name": "San Francisco Maritime National Historical Park",
+        "address": "499 Jefferson St, San Francisco, CA 94109",
+        "category": "Maritime",
+        "website": "https://www.nps.gov/safr"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.3790, 37.6213]
+      },
+      "properties": {
+        "name": "SFO Museum",
+        "address": "San Francisco International Airport, San Francisco, CA 94128",
+        "category": "Art",
+        "website": "https://www.sfomuseum.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4037, 37.7645]
+      },
+      "properties": {
+        "name": "Wattis Institute for Contemporary Arts",
+        "address": "360 Kansas St, San Francisco, CA 94103",
+        "category": "Art",
+        "website": "https://www.wattis.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4467, 37.7699]
+      },
+      "properties": {
+        "name": "Counterculture Museum",
+        "address": "1485 Haight St, San Francisco, CA 94117",
+        "category": "History",
+        "website": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.3929, 37.7830]
+      },
+      "properties": {
+        "name": "San Francisco Fire Department Museum",
+        "address": "698 Second St, San Francisco, CA 94107",
+        "category": "History",
+        "website": "https://www.guardiansofthecity.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4149, 37.8082]
+      },
+      "properties": {
+        "name": "Ripley's Believe It or Not!",
+        "address": "175 Jefferson St, San Francisco, CA 94133",
+        "category": "Entertainment",
+        "website": "https://www.ripleys.com/sanfrancisco"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4176, 37.8092]
+      },
+      "properties": {
+        "name": "Musee Mecanique",
+        "address": "Pier 45, Shed A, Fisherman's Wharf, San Francisco, CA 94133",
+        "category": "Entertainment",
+        "website": "https://www.museemecanique.com"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4035, 37.7858]
+      },
+      "properties": {
+        "name": "Contemporary Jewish Museum",
+        "address": "736 Mission St, San Francisco, CA 94103",
+        "category": "Art",
+        "note": "Temporarily closed",
+        "website": "https://www.thecjm.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4067, 37.7979]
+      },
+      "properties": {
+        "name": "Beat Museum",
+        "address": "540 Broadway, San Francisco, CA 94133",
+        "category": "History",
+        "note": "Temporarily closed for seismic retrofitting until mid-2026",
+        "website": "https://www.kerouac.com"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.3878, 37.7579]
+      },
+      "properties": {
+        "name": "Letterform Archive",
+        "address": "2339 Third St, San Francisco, CA 94107",
+        "category": "Design",
+        "website": "https://www.letterformarchive.org"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.4050, 37.7946]
+      },
+      "properties": {
+        "name": "Chinese Culture Center of San Francisco",
+        "address": "750 Kearny St, 3rd Floor, San Francisco, CA 94108",
+        "category": "Culture",
+        "website": "https://www.cccsf.us"
+      }
+    }
+  ]
+}
