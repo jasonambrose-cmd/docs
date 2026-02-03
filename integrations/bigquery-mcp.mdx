@@ -1,0 +1,266 @@
+---
+title: "Connect Claude to BigQuery via MCP"
+description: "Query your BigQuery datasets using natural language through the Model Context Protocol"
+icon: "database"
+---
+
+The [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) lets you connect Claude to external data sources like Google BigQuery. Once connected, you can explore schemas, run SQL queries, and analyze data — all through natural language.
+
+This guide covers three options for connecting Claude to BigQuery:
+
+1. [**Google MCP Toolbox**](#option-1-google-mcp-toolbox-for-databases) — Google's official local MCP server
+2. [**mcp-server-bigquery**](#option-2-mcp-server-bigquery) — Community Python server with dataset filtering
+3. [**@ergut/mcp-bigquery-server**](#option-3-ergutmcp-bigquery-server) — Community Node.js server with read-only safety limits
+
+## Prerequisites
+
+All options require:
+
+- A Google Cloud project with the [BigQuery API enabled](https://console.cloud.google.com/apis/enableflow?apiid=bigquery)
+- Authentication via one of:
+  - **Google Cloud CLI** (recommended for local development): run `gcloud auth application-default login`
+  - **Service account key file** (recommended for production): [create a service account](https://cloud.google.com/iam/docs/keys-create-delete) with BigQuery access
+- One of the following BigQuery IAM roles:
+  - `roles/bigquery.user` (recommended), or
+  - `roles/bigquery.dataViewer` + `roles/bigquery.jobUser`
+
+## Option 1: Google MCP Toolbox for Databases
+
+Google's official [MCP Toolbox for Databases](https://github.com/googleapis/genai-toolbox) provides a local MCP server with BigQuery support.
+
+### Install the Toolbox
+
+Download the Toolbox binary for your platform from the [releases page](https://github.com/googleapis/genai-toolbox/releases), or build from source.
+
+### Configure Claude Code
+
+Create a `.mcp.json` file in your project root:
+
+```json
+{
+  "mcpServers": {
+    "bigquery": {
+      "command": "./toolbox",
+      "args": ["--prebuilt", "bigquery", "--stdio"],
+      "env": {
+        "BIGQUERY_PROJECT": "your-project-id"
+      }
+    }
+  }
+}
+```
+
+Replace `./toolbox` with the full path to the Toolbox binary if it is not in your project root.
+
+### Configure Claude Desktop
+
+Add the following to your Claude Desktop config file:
+
+- **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
+- **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
+
+```json
+{
+  "mcpServers": {
+    "bigquery": {
+      "command": "/path/to/toolbox",
+      "args": ["--prebuilt", "bigquery", "--stdio"],
+      "env": {
+        "BIGQUERY_PROJECT": "your-project-id"
+      }
+    }
+  }
+}
+```
+
+Restart Claude Code or Claude Desktop to load the new MCP server.
+
+## Option 2: mcp-server-bigquery
+
+A community Python server by [LucasHild](https://github.com/LucasHild/mcp-server-bigquery) that lets you inspect schemas, run queries, and filter by dataset.
+
+### Install via Smithery
+
+```bash
+npx -y @smithery/cli install mcp-server-bigquery --client claude
+```
+
+### Manual configuration
+
+<AccordionGroup>
+  <Accordion title="Claude Code (.mcp.json)">
+    Create a `.mcp.json` file in your project root:
+
+    ```json
+    {
+      "mcpServers": {
+        "bigquery": {
+          "command": "uvx",
+          "args": [
+            "mcp-server-bigquery",
+            "--project", "your-project-id",
+            "--location", "us-central1"
+          ]
+        }
+      }
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="Claude Desktop">
+    Add to your Claude Desktop config:
+
+    ```json
+    {
+      "mcpServers": {
+        "bigquery": {
+          "command": "uvx",
+          "args": [
+            "mcp-server-bigquery",
+            "--project", "your-project-id",
+            "--location", "us-central1"
+          ]
+        }
+      }
+    }
+    ```
+  </Accordion>
+</AccordionGroup>
+
+### Parameters
+
+| Parameter | Environment variable | Required | Description |
+|-----------|---------------------|----------|-------------|
+| `--project` | `BIGQUERY_PROJECT` | Yes | Your GCP project ID |
+| `--location` | `BIGQUERY_LOCATION` | Yes | BigQuery region (e.g., `us-central1`, `europe-west1`) |
+| `--dataset` | `BIGQUERY_DATASETS` | No | Restrict to specific datasets (repeat flag or comma-separated in env var) |
+| `--key-file` | `BIGQUERY_KEY_FILE` | No | Path to service account key file |
+
+To restrict queries to specific datasets:
+
+```bash
+uvx mcp-server-bigquery --project your-project-id --location us-central1 \
+  --dataset sales_data --dataset analytics
+```
+
+### Available tools
+
+- **execute-query** — Run SQL queries against BigQuery
+- **list-tables** — List all accessible tables in the project
+- **describe-table** — Get schema details for a specific table
+
+## Option 3: @ergut/mcp-bigquery-server
+
+A community Node.js server by [ergut](https://github.com/ergut/mcp-bigquery-server) that provides secure, read-only access with a 1GB default query limit.
+
+### Install via Smithery
+
+```bash
+npx @smithery/cli install @ergut/mcp-bigquery-server --client claude
+```
+
+### Manual configuration
+
+<AccordionGroup>
+  <Accordion title="Claude Code (.mcp.json)">
+    Create a `.mcp.json` file in your project root:
+
+    ```json
+    {
+      "mcpServers": {
+        "bigquery": {
+          "command": "npx",
+          "args": [
+            "-y",
+            "@ergut/mcp-bigquery-server",
+            "--project-id", "your-project-id",
+            "--location", "us-central1"
+          ]
+        }
+      }
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="Claude Desktop">
+    Add to your Claude Desktop config:
+
+    ```json
+    {
+      "mcpServers": {
+        "bigquery": {
+          "command": "npx",
+          "args": [
+            "-y",
+            "@ergut/mcp-bigquery-server",
+            "--project-id", "your-project-id",
+            "--location", "us-central1"
+          ]
+        }
+      }
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="With service account authentication">
+    ```json
+    {
+      "mcpServers": {
+        "bigquery": {
+          "command": "npx",
+          "args": [
+            "-y",
+            "@ergut/mcp-bigquery-server",
+            "--project-id", "your-project-id",
+            "--location", "us-central1",
+            "--key-file", "/path/to/service-account-key.json"
+          ]
+        }
+      }
+    }
+    ```
+  </Accordion>
+</AccordionGroup>
+
+### Parameters
+
+| Parameter | Required | Description |
+|-----------|----------|-------------|
+| `--project-id` | Yes | Your GCP project ID |
+| `--location` | No | BigQuery location (defaults to `us-central1`) |
+| `--key-file` | No | Path to service account key JSON file |
+
+## Verify the connection
+
+After restarting Claude Code or Claude Desktop, verify the MCP server is connected by asking Claude a question about your data:
+
+> "What datasets are available in my BigQuery project?"
+
+> "Describe the schema of the `sales.orders` table."
+
+> "What were the top 10 products by revenue last month?"
+
+Claude will use the MCP server tools to query BigQuery and return results in natural language.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="MCP server not detected">
+    - Confirm the `.mcp.json` file is in your project root (for Claude Code) or the config file path is correct (for Claude Desktop).
+    - Verify the `command` path points to a valid executable (`toolbox`, `uvx`, or `npx`).
+    - Restart Claude Code or Claude Desktop after making config changes.
+  </Accordion>
+
+  <Accordion title="Authentication errors">
+    - Run `gcloud auth application-default login` to refresh your credentials.
+    - If using a service account key file, verify the file path is correct and the key has not expired.
+    - Confirm your account has the required BigQuery IAM roles.
+  </Accordion>
+
+  <Accordion title="Query errors or empty results">
+    - Check that the BigQuery API is enabled in your Google Cloud project.
+    - Verify the `--project` / `--project-id` value matches your GCP project ID exactly.
+    - If using dataset filters, confirm the dataset names are correct.
+    - Check the BigQuery [query quota limits](https://cloud.google.com/bigquery/quotas) for your project.
+  </Accordion>
+</AccordionGroup>
