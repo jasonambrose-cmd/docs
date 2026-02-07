@@ -1,0 +1,165 @@
+---
+title: "NotebookLM MCP setup"
+description: "Connect Google NotebookLM to Claude as an MCP server for research-grounded documentation"
+icon: "book"
+---
+
+The [NotebookLM MCP server](https://github.com/PleasePrompto/notebooklm-mcp) lets Claude query your Google NotebookLM notebooks directly. You can research topics, get citation-backed answers from your source materials, and manage your notebook library without leaving Claude.
+
+## Prerequisites
+
+- Node.js and npm installed
+- A Google account with access to [NotebookLM](https://notebooklm.google.com)
+- Chrome browser (used for one-time authentication)
+- Claude Code or Claude Desktop
+
+## Setup
+
+<Tabs>
+<Tab title="Claude Code">
+  Run this command in your terminal:
+
+  ```bash
+  claude mcp add notebooklm npx notebooklm-mcp@latest
+  ```
+
+  You can also add it to a project's `.claude/settings.json` to share the configuration with your team:
+
+  ```json
+  {
+    "mcpServers": {
+      "notebooklm": {
+        "command": "npx",
+        "args": ["-y", "notebooklm-mcp@latest"]
+      }
+    }
+  }
+  ```
+</Tab>
+
+<Tab title="Claude Desktop">
+  Add the following to your Claude Desktop MCP configuration file:
+
+  - **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
+  - **Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
+
+  ```json
+  {
+    "mcpServers": {
+      "notebooklm": {
+        "command": "npx",
+        "args": ["-y", "notebooklm-mcp@latest"]
+      }
+    }
+  }
+  ```
+
+  Restart Claude Desktop after saving the file.
+</Tab>
+</Tabs>
+
+## Authentication
+
+After adding the server, authenticate with your Google account by asking Claude:
+
+> "Log me in to NotebookLM"
+
+A Chrome window opens for you to sign in. This is a one-time setup — credentials are stored locally.
+
+<Warning>
+Use a dedicated Google account for automation rather than your primary account. The server uses browser automation to interact with NotebookLM.
+</Warning>
+
+## Usage
+
+Once authenticated, you can interact with your NotebookLM library through Claude.
+
+### Research a topic
+
+Ask Claude to query your notebooks before writing or coding:
+
+> "Research authentication best practices in NotebookLM before we update the auth docs"
+
+Responses include citations from your source materials.
+
+### Manage notebooks
+
+| Command | What it does |
+|---------|-------------|
+| "Show our notebooks" | Lists all notebooks in your library |
+| "Add [URL] to library" | Creates a notebook from a link |
+| "Research [topic] in NotebookLM" | Queries your sources for grounded answers |
+
+### Tool profiles
+
+The server offers three profiles that control how many tools are exposed:
+
+| Profile | Tools | Use case |
+|---------|-------|----------|
+| `minimal` | 5 | Query-only — research and ask questions |
+| `standard` | 10 | Adds library management (add, remove, search notebooks) |
+| `full` | 16 | All features including cleanup and admin |
+
+Set your profile with:
+
+```bash
+npx notebooklm-mcp config set profile minimal
+```
+
+Or use an environment variable:
+
+```bash
+export NOTEBOOKLM_PROFILE=standard
+```
+
+## Configuration
+
+View and update settings with the CLI:
+
+```bash
+npx notebooklm-mcp config get           # View current settings
+npx notebooklm-mcp config set profile standard  # Change profile
+npx notebooklm-mcp config reset         # Reset to defaults
+```
+
+You can disable specific tools if needed:
+
+```bash
+npx notebooklm-mcp config set disabled-tools "cleanup_data,re_auth"
+```
+
+Settings persist to `~/.config/notebooklm-mcp/settings.json`.
+
+## Troubleshooting
+
+<AccordionGroup>
+<Accordion title="Authentication fails or expires">
+  Ask Claude to re-authenticate:
+
+  > "Repair NotebookLM authentication"
+
+  If that doesn't work, run a clean restart:
+
+  > "Run NotebookLM cleanup"
+
+  Then authenticate again.
+</Accordion>
+
+<Accordion title="Server not connecting">
+  Verify the server is registered:
+
+  ```bash
+  claude mcp list
+  ```
+
+  If it's missing, re-add it:
+
+  ```bash
+  claude mcp add notebooklm npx notebooklm-mcp@latest
+  ```
+</Accordion>
+
+<Accordion title="Browser window doesn't open">
+  Make sure Chrome is installed and accessible from your terminal. The server uses Chrome for Google authentication. If you're running in a headless environment, you need to authenticate on a machine with a display first.
+</Accordion>
+</AccordionGroup>
