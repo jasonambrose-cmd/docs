@@ -1,0 +1,113 @@
+---
+title: "MCP connection"
+description: "Connect AI tools to your documentation using Model Context Protocol"
+icon: "plug"
+---
+
+The [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) is an open protocol that creates standardized connections between AI applications and external services. Mintlify automatically generates an MCP server from your documentation, so AI tools like Claude, Cursor, and VS Code can search and reference your docs directly.
+
+## Prerequisites
+
+- Documentation deployed to Mintlify
+- An MCP-compatible client (Claude, Cursor, VS Code, or others)
+
+## How it works
+
+Your MCP server is hosted at your documentation URL with the `/mcp` path. For example, if your docs are at `https://example.mintlify.app/docs`, your MCP server is at:
+
+```
+https://example.mintlify.app/docs/mcp
+```
+
+When an AI application connects to your MCP server, it can search your documentation directly instead of relying on generic web searches.
+
+## Connect with the CLI
+
+The fastest way to connect is using the `@mintlify/mcp` CLI:
+
+```bash
+npx @mintlify/mcp install
+```
+
+You can also find your unique install command in the [Mintlify Dashboard](https://dashboard.mintlify.com) under **Products > MCP Server**.
+
+## Connect to specific tools
+
+<Tabs>
+<Tab title="Cursor">
+  1. Open the command palette with `Cmd+Shift+P` (macOS) or `Ctrl+Shift+P` (Windows/Linux).
+  2. Search for **Open MCP settings**.
+  3. Select **Add custom MCP** and add your MCP server URL.
+
+  You can also add an `"mcp"` or `"cursor"` option to your `contextual` config in `docs.json` so readers can connect directly from your docs pages.
+</Tab>
+
+<Tab title="VS Code">
+  Create a `.vscode/mcp.json` file in your project:
+
+  ```json
+  {
+    "servers": {
+      "my-docs": {
+        "url": "https://your-docs-url.mintlify.app/docs/mcp"
+      }
+    }
+  }
+  ```
+
+  Replace the URL with your actual documentation MCP server URL.
+</Tab>
+
+<Tab title="Claude">
+  1. Open Claude and go to **Settings > Connectors**.
+  2. Select **Add custom connector**.
+  3. Enter your MCP server URL.
+</Tab>
+</Tabs>
+
+## Contextual menu options
+
+Add MCP connection options to your documentation's contextual menu so readers can connect from any page. In your `docs.json`:
+
+```json
+{
+  "contextual": {
+    "options": [
+      "mcp",
+      "add-mcp",
+      "cursor",
+      "vscode"
+    ]
+  }
+}
+```
+
+| Option | Description |
+| --- | --- |
+| `mcp` | Copies the MCP server URL to the clipboard |
+| `add-mcp` | Copies the `npx add-mcp` install command |
+| `cursor` | Installs the MCP server in Cursor |
+| `vscode` | Installs the MCP server in VS Code |
+
+## Search indexing
+
+The MCP server uses your documentation's search index. By default, Mintlify excludes hidden pages (pages not in your navigation) from the index. To include all pages:
+
+```json
+{
+  "seo": {
+    "indexing": "all"
+  }
+}
+```
+
+To exclude a specific page from MCP search results, add `noindex: true` to that page's frontmatter.
+
+<AccordionGroup>
+<Accordion title="Troubleshooting connection issues">
+  - **MCP server not responding**: Verify your documentation is deployed. MCP servers are only available for published docs, not draft branches or preview deployments.
+  - **Missing search results**: Check that pages are included in your navigation or that `seo.indexing` is set to `"all"` in `docs.json`.
+  - **Connection refused**: Ensure your MCP client supports the protocol version. Try updating your client to the latest version.
+  - **Firewall or proxy issues**: Ensure ports 80 and 443 are open. If behind a proxy, set the `HTTP_PROXY` environment variable.
+</Accordion>
+</AccordionGroup>
